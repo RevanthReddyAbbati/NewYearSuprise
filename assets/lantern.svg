@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 294">
+<defs>
+ <linearGradient id="p" x2="0.2" y2="1">
+ <stop stop-color="#eb4853"/><stop offset=".33" stop-color="#ff633d"/><stop offset=".79" stop-color="#ffab37"/><stop offset="1" stop-color="#ff6527"/>
+ </linearGradient>
+ <linearGradient id="shade"><stop stop-color="#901736" stop-opacity=".65"/><stop offset=".14" stop-color="#ff6366" stop-opacity=".1"/><stop offset=".57" stop-color="#fff7a5" stop-opacity=".28"/><stop offset=".88" stop-color="#b02149" stop-opacity=".22"/><stop offset="1" stop-color="#a81a47" stop-opacity=".7"/></linearGradient>
+ <radialGradient id="glow" cx=".5" cy=".9" r=".76"><stop stop-color="#fffeed"/><stop offset=".3" stop-color="#ffe770"/><stop offset="1" stop-color="#f42e23" stop-opacity="0"/></radialGradient>
+ <radialGradient id="base"><stop stop-color="white"/><stop offset=".52" stop-color="#fff395"/><stop offset="1" stop-color="#ff932e"/></radialGradient>
+ <path id="body" d="M14 54 Q16 32 34 26 Q105 1 196 22 Q227 29 228 61 L185 253 Q122 282 56 253Z"/>
+ <pattern id="ribs" width="240" height="11" patternUnits="userSpaceOnUse"><path d="M8 -2Q110 15 233 -2" stroke="#81241d" stroke-width=".9" fill="none" opacity=".18"/></pattern>
+</defs>
+<use href="#body" fill="url(#p)"/><use href="#body" fill="url(#shade)"/><use href="#body" fill="url(#glow)"/><use href="#body" fill="url(#ribs)" stroke="#ffc473"/>
+<g fill="none" stroke="#ffea8a" stroke-width="1.2" opacity=".65">
+<path d="M36 26L69 255 M201 25L172 256M15 54Q102 87 229 57M15 61Q102 94 227 64M49 223Q110 247 193 222 M50 228Q110 252 192 227"/>
+<path d="M56 139Q120 114 120 78Q120 114 184 139Q120 163 120 198Q120 163 56 139Z"/>
+</g>
+<path d="M120 161C66 124 111 109 120 130C135 108 170 127 120 161" fill="#fff4aa"/>
+<ellipse cx="120" cy="253" rx="64" ry="13" fill="url(#base)" stroke="#ffdf71" stroke-width="3"/>
+<path d="M120 265Q93 259 121 221Q114 233 129 244Q140 262 120 265" fill="#fffdea"/>
+</svg>

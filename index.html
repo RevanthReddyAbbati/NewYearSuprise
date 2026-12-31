@@ -1,54 +1,36 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>For you, at midnight</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#0e0b24;color:#fff5ea;text-align:center;font:16px Georgia,serif}canvas,.sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}.sky{background:radial-gradient(ellipse at 50% 110%,#ffbf9a 0,#b96191 20%,#5e3678 42%,#25194b 68%,#0c0b26 97%)}main{position:relative;min-height:100svh;display:grid;place-items:center;padding:32px 15px 54px}section:has(.full){animation:none}section{width:min(100%,550px);animation:rise .65s ease both}h1{font:normal clamp(42px,7vw,72px)/1.03 Georgia;letter-spacing:-.045em;margin:15px 0}em{color:#ffbfcd}p{font:16px/1.55 system-ui;color:#f5e5f7;margin:12px auto 23px;max-width:375px;text-wrap:balance}small{font:600 11px system-ui;letter-spacing:3px;color:#ffdaaf;text-transform:uppercase}button,.pick{display:inline-flex;align-items:center;justify-content:center;gap:13px;background:linear-gradient(120deg,#ffe1cb,#ffaac5);color:#431834;border:none;padding:16px 29px;border-radius:40px;font:600 15px system-ui;box-shadow:0 6px 35px #f88daa44;cursor:pointer;transition:.2s}button:hover,.pick:hover{transform:translateY(-3px);filter:brightness(1.1)}button:active{transform:scale(.96)}.letter{width:min(295px,74vw,39vh);display:block;margin:0 auto 14px;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 12px 27px #ff739940)}.pin{position:relative;display:flex;justify-content:space-between;width:248px;margin:24px auto}b{display:grid;place-items:center;width:54px;height:63px;border:1px solid #ffe2ee70;border-radius:15px;background:#220f3590;color:#ffb7cd;font-size:24px}input{position:absolute;inset:0;width:100%;opacity:0;cursor:text;font-size:20px}.pin:focus-within b.active{outline:2px solid #ffcfbe}output{display:block;height:28px;margin-top:12px;font:14px system-ui}.photo{display:block;margin:23px auto;width:min(77vw,340px,43vh);height:min(45vh,100vw);background:#fff4e8;border:8px solid #fff4e8;border-bottom-width:18px;border-radius:5px;object-fit:cover;rotate:-2deg;box-shadow:0 15px 42px #11042577;cursor:zoom-in}.wide{width:min(100%,510px);height:auto}.full{position:fixed;inset:0;width:100%;height:100%;rotate:0;object-fit:contain;background:#100b22;margin:0;border:none;cursor:zoom-out;z-index:5}.back{color:white;background:#25133280;border:1px solid #ffffff70;margin-right:10px}.note{font:italic 23px/1.45 Georgia}.star{font-size:100px;color:#ffdc9c;text-shadow:0 0 44px #ffaf67;animation:float 3s infinite} @keyframes float{50%{transform:translateY(-9px) rotate(2deg)}}@keyframes rise{from{opacity:0;transform:translateY(18px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
-<div class=sky></div><canvas></canvas><main></main>
-<template id=art><svg class=letter viewBox="0 0 300 210" aria-hidden=true>
-<defs>
-<linearGradient id=a x2=".3" y2="1"><stop stop-color="#fff3dc"/><stop offset="1" stop-color="#f692a8"/></linearGradient>
-<radialGradient id=r cx=".3" cy=".2" r=".85"><stop stop-color="#ff917f"/><stop offset=".64" stop-color="#db365b"/><stop offset="1" stop-color="#8a153f"/></radialGradient>
-<path id=s d="M0 -15Q1 -1 11 0Q1 1 0 15Q-1 1 -11 0Q-1 -1 0 -15" fill="#ffe9b4"/>
-<g id=l fill="#edbc86"><path d="M0 0Q-25 -35 -13 -82" stroke="#ffd79f" fill="none"/><path d="M-10 -22Q-35 -24 -33 -45Q-17 -40 -10 -22M-14 -40Q6 -47 2 -62Q-12 -55 -14 -40M-15 -52Q-35 -66 -28 -80Q-14 -72 -15 -52M-14 -73Q-14 -95 -2 -99Q2 -85 -14 -73"/></g></defs>
-<use href="#l" transform="translate(78 130) rotate(-24)"/><use href="#l" transform="translate(220 137) scale(-1 1) rotate(-35)"/>
-<use href="#s" x="77" y="27"/><use href="#s" x="247" y="34"/><use href="#s" x="277" y="125"/><use href="#s" x="22" y="166"/>
-<g transform="rotate(-7 150 112)"><rect x="49" y="48" width="202" height="135" rx="8" fill="url(#a)"/><path d="M50 178L147 96L250 178Q250 184 242 184H57Q50 184 50 178" fill="url(#a)" stroke="#ffddc7"/><path d="M50 54L140 130Q150 139 160 130L250 54" fill="#c06481"/><path d="M50 53Q50 48 58 48H242Q250 48 250 53L158 123Q150 130 142 123Z" fill="url(#a)" stroke="#fff3df"/>
-<circle cx="150" cy="120" r="25" fill="url(#r)" stroke="#ffb399" stroke-width="2"/><circle cx="150" cy="120" r="20" fill="none" stroke="#a92349"/><path fill="#ffcfab" d="M150 132C122 113 145 104 150 115C155 104 178 113 150 132"/></g></svg></template>
-<script>
-const main=document.querySelector('main'),c=document.querySelector('canvas'),g=c.getContext('2d'),rand=Math.random,stars=Array.from({length:650},()=>[rand(),rand(),rand()]),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
-let sparks=[],pics=[],n=0
-function burst(x,y){for(let j=0;j<85;j++){let a=rand()*6.28,v=rand()*5;sparks.push({x,y,u:v*Math.cos(a),v:v*Math.sin(a),t:1})}}
-function draw(t){
-let w=c.width=innerWidth,h=c.height=innerHeight
-for(let [x,y,z] of stars){g.fillStyle='#fff5da';g.globalAlpha=.58+.4*Math.sin(z*200+t*.001);let d=z*z*2;g.fillRect(x*w,y*h,d,d);if(z>.97){g.fillRect(x*w-3,y*h,8,.9);g.fillRect(x*w,y*h-4,1,10)}}
-g.globalAlpha=1
-for(let j=0;j<3;j++){g.fillStyle=['#73436c','#402851','#1c183c'][j];g.beginPath();g.moveTo(0,h);for(let x=0;x<=w+2;x+=2){let a=x/w;g.lineTo(x,h*(.92+j*.035-Math.abs(a-.5)*.32+.022*Math.sin(a*21+j*4)+.008*Math.cos(a*78+j)))}g.lineTo(w,h);g.fill()}
-for(let p of sparks){g.globalAlpha=p.t;g.fillStyle=p.u>0?'#ffccdf':'#ffe79c';g.fillRect(p.x+=p.u,p.y+=p.v,3,3);p.v+=.05;p.t-=.015}sparks=sparks.filter(p=>p.t>0)
-if(!reduce)requestAnimationFrame(draw)}
-draw(0);if(reduce)onresize=()=>draw(0)
-function show(html){main.innerHTML='<section>'+html+'</section>';scrollTo(0,0)}
-const envelope=document.querySelector('template').innerHTML
-const payload='lhnBJUSRdpl2F8QD243TlBgjdAJ24jssY4AqV+ImNNnY1Gc3YBRAnCkNMMudzOF5mXZc0ox/YR5v4Sqmz4l9ST1rB9B6LO1YFwpbX8mG3STe24s3QYl1mmKNFFAlSAmMbdc4XIhhnZ+HHoPfx919gcyF/ROf0dMT0f8R2AZh2lHEygomXDCdrbWk+4xYFqwm7eQwPWv95cv9sfAiXlMweAYccuFnpxTAHOnc+IJE2/oW0JhNzbjenlrqnjCQElZv5+DKHRnvZeoPgTR3ZFMoeNU2iwrIfDkI3neb0xTqg9RBLJt0kACWf9+ihzEdnxdFWeRADlyNsS36uxnYt0uPrBWkKpLgOEUo6IW9g/9Qd4z0WevMTjemDap/vYUXXTB2YVKOfoE26JuRkjj9fF6T1oU/WH8VS9bUPY5uyTIre0oEff148v9KhUd/hZCQIqLiKwO9H3UUn9wc1SiHI8tNa+tWT6K0QxIA2qHj9f5Tr2A7Z3DFKd8pA7Nkx59E8YQQAqagsJp/NDRvpllyNoiXzA3+meWZHQ4okI1L29nAztYyzP+Vr1s5A3+OgBp8qhLpC8UjOsOJbsDG7t9L6Tzcl9M6yciyw2zRnnPDcCX5qIFOsvUUGE1NJQigGYY8QpswGRvT76gL3wC3ibmTjtB5OiKQIbY1hrondfaPcXzj+5elgkuCugSbjvneKOsEucA+iGw0f0TYgij/WdOTRWZnsJ+A55Na00ywjVPrGg5Q9dnCHsnUbeoNFqFt7vJOgo1wsOzxCeLdjBtepeKg+TTGSP3VNTlPeLED/OLf7pmSOncVlN+SQU1BU8HRkaZCxXOKlHIUySLfmVI1N+eI6oNOj+rVkIdaJuJqOfUuALg6pq4xccpzweVnr7E++T1EEF/ZaptIn8EjKxt7Xzj01Gmi7kgE/LhF4/1dHCx3E51rcbqkJB64GlGEgZmBGs20Je4YU5MgTD9Ausqd6N2zWh+Flqr1M4BYWJ6tumkclQ3ajbqqHgfMYs8DZnGi8ABz5RZSY4RDzokhwpoIUea9gx189Z6SqU5TUKQ23YR/MuNSu9pShPrCgCBKDL7xH3B3BiwrJNYKACNcU9vy3pRilMXAvPbNaGBhQXgvgdm/a+b59Yg4bdUUF/nI4SsPS3B5KlKdTFfcj1dXAhO5+a0q/WZQfKWpLrNIeAhVVha0Bh+qTuUID1zOGius/NzBA6CuqrF88t515/oH2BsUVt5CXot6J6REGDrcbp+T5N7o9/UXmbFyHXjgg+jQ61/izSxlQvbjMMH7oNmW8Rk9HPEc58VM0Da3LWFYsbJ6qUXj+tOUtpa/P/S5FcCVHZibcz0t'
-const bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0))
-async function key(pin,salt){let k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
-function lock(){
-show(envelope+'<small>✦　 New Year’s Eve　 ✦</small><h1>For your <em>eyes only</em></h1><p>Enter our secret code to open your letter.</p><form><div class=pin><b></b><b></b><b></b><b></b><input aria-label="Secret code" type=password inputmode=numeric maxlength=4 autocomplete=off></div><button>Unlock my surprise　→</button><output aria-live=polite></output></form>')
-let f=document.querySelector('form'),i=f.querySelector('input'),o=f.querySelector('output')
-i.oninput=()=>{o.value='';i.value=i.value.replace(/\D/g,'');f.querySelectorAll('b').forEach((b,j)=>{b.textContent=j<i.value.length?'♥':'';b.className=j===i.value.length?'active':''})}
-i.oninput()
-f.onsubmit=async e=>{e.preventDefault();if(i.value.length!==4){i.focus();o.value='Enter all four digits.';return}
-if(!crypto.subtle){o.value='Please open this file in Chrome or Safari.';return}
-try{let data=bytes(payload);;[pics,notes]=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(16,28)},await key(i.value,data.slice(0,16)),data.slice(28))))}
-catch{i.value='';i.oninput();i.focus();o.value='Almost, love. Try again ♡';return}
-burst(innerWidth/2,innerHeight*.32);story(0)}}
-let notes
-function story(j){n=j;show('<small>Our little moments　·　0'+(j+1)+' / 09</small>'+(pics.length?'<img class="photo '+(j===3?'wide':'')+'" alt="Our memory '+(j+1)+'" src="'+pics[j]+'">':'<div class=star>✧</div>')+'<p class=note>'+notes[j]+'</p><button class=back aria-label="Go back" onclick="n?story(n-1):lock()">←</button><button onclick="next()">'+(j===8?'Make a wish　✦':'Next memory　→')+'</button>')
-let im=main.querySelector('img');if(im)im.onclick=()=>im.classList.toggle('full')}
-function next(){if(n<8)return story(n+1);show('<div class=star>✦</div><h1>Make a <em>wish</em></h1><p>Close your eyes and think of something you want this year. Keep it a secret.</p><button onclick="count(3)">Send it to the stars　↑</button>')}
-let start
-main.ontouchstart=e=>start=e.touches[0].clientX
-main.ontouchend=e=>{let d=e.changedTouches[0].clientX-start;if(main.querySelector('.note')&&!main.querySelector('.full')&&Math.abs(d)>55){if(d<0)next();else if(n)story(n-1)}}
-function count(i){if(i){show('<div class=star>'+i+'</div>');setTimeout(()=>count(i-1),900);return}
-show('<small>✦　 Midnight　 ✦</small><h1>Happy New Year,<br><em>my love.</em></h1>'+(pics.length?'<img class="photo wide" alt="Together by the water" src="'+pics[3]+'">':'')+'<p>I keep coming back to that photo by the water. Your head on my shoulder, the whole world quiet. That’s my wish for this year. More time like that, just us.</p><p>I love you. Let’s make more memories. ♥</p><button onclick="story(0)">See our moments again　↻</button>')
-for(let k=0;k<12;k++)setTimeout(()=>burst(rand()*innerWidth,rand()*innerHeight*.6),k*420)}
-lock()
-</script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a1028">
+<title>Our Midnight · A New Year’s Surprise</title>
+<link rel="icon" href="assets/lock.png">
+<link href="assets/roman.woff" rel="preload" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="world"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<header>
+<div class="brand"><svg viewBox="0 0 48 40" width="40" height="38" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 34C-14 12 10 -1 19 13C27 -1 47 12 20 34Z"/><path d="M31 28C0 9 22 -3 30 9C39 -4 58 10 31 28Z"/></svg>Our Midnight</div>
+<button id="sound" aria-pressed="false"><span class="wave"><i></i><i></i><i></i><i></i><i></i></span><span id="mode">Sound off</span></button>
+</header>
+<main id="stage">
+<section id="entry">
+<div id="lock" aria-hidden="true"></div>
+<div class="label">A New Year’s surprise</div>
+<h1>Just for <em>you</em></h1>
+<p id="prompt" aria-live="polite">Enter our secret PIN to unlock my heart.</p>
+<form id="gate">
+<label class="code"><span></span><span></span><span></span><span></span>
+<input type="password" inputmode="numeric" aria-label="Four digit PIN" maxlength="4" autocomplete="off"></label>
+<button class="primary" id="unlock">Unlock my heart <svg width="21" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12H21M14 5L21 12L14 19"/></svg></button>
+</form>
+</section>
+</main>
+<audio id="music" preload="none" loop src="assets/midnight.mp3"></audio>
+<dialog id="zoom"><button aria-label="Close photo">×</button><img alt="A memory of us"></dialog>
+<script src="assets/three.min.js"></script><script src="lock.js"></script><script src="story.js"></script>
+</body></html>
